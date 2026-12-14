@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Cumpleaños #11! - Temática Snoopy</title>
+  <!-- Fuentes estilo cómic y amigables -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-sky: #e0f4ff;
+      --snoopy-white: #ffffff;
+      --snoopy-black: #1e1e1e;
+      --doghouse-red: #e63946;
+      --woodstock-yellow: #ffd166;
+      --grass-green: #52b788;
+      --card-bg: #fffdf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--bg-sky);
+      background-image: radial-gradient(#ffffff 20%, transparent 20%), radial-gradient(#ffffff 20%, transparent 20%);
+      background-size: 60px 60px;
+      background-position: 0 0, 30px 30px;
+      color: var(--snoopy-black);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Pantalla de bienvenida (Sobre cerrado) */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #8ecae6 0%, #e0f4ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .envelope-card {
+      background: var(--snoopy-white);
+      border: 4px solid var(--snoopy-black);
+      border-radius: 24px;
+      padding: 35px 25px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 8px 8px 0px var(--snoopy-black);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn-comic {
+      background-color: var(--woodstock-yellow);
+      color: var(--snoopy-black);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 28px;
+      border: 3px solid var(--snoopy-black);
+      border-radius: 50px;
+      box-shadow: 4px 4px 0px var(--snoopy-black);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: inline-block;
+      text-decoration: none;
+      margin-top: 15px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .btn-comic:hover {
+      filter: brightness(0.98);
+    }
+
+    .btn-comic:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--snoopy-black);
+    }
+
+    .btn-red {
+      background-color: var(--doghouse-red);
+      color: #ffffff;
+    }
+
+    .btn-green {
+      background-color: var(--grass-green);
+      color: #ffffff;
+    }
+
+    /* Contenedor Principal */
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 25px 18px 60px;
+    }
+
+    /* Paneles estilo viñeta de cómic */
+    .comic-panel {
+      background: var(--card-bg);
+      border: 4px solid var(--snoopy-black);
+      border-radius: 20px;
+      padding: 25px 20px;
+      margin-bottom: 24px;
+      box-shadow: 6px 6px 0px var(--snoopy-black);
+      position: relative;
+      text-align: center;
+    }
+
+    .badge-11 {
+      background: var(--doghouse-red);
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 6px 18px;
+      border: 3px solid var(--snoopy-black);
+      border-radius: 30px;
+      display: inline-block;
+      transform: rotate(-3deg);
+      margin-bottom: 10px;
+      box-shadow: 3px 3px 0px var(--snoopy-black);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+      margin: 10px 0;
+      color: var(--snoopy-black);
+    }
+
+    .subtitle {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.4rem;
+      color: #444;
+    }
+
+    /* Imagen interactiva de Snoopy */
+    .snoopy-hero-box {
+      margin: 15px auto;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .snoopy-hero-box:hover {
+      transform: scale(1.02);
+    }
+
+    .snoopy-party-img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 16px;
+      border: 3px solid var(--snoopy-black);
+      background: #ffffff;
+      box-shadow: 4px 4px 0px var(--snoopy-black);
+      display: block;
+      margin: 10px auto;
+      transition: transform 0.2s ease;
+    }
+
+    .snoopy-party-img.bounce {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    .speech-bubble {
+      background: white;
+      border: 3px solid var(--snoopy-black);
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      display: inline-block;
+      margin-bottom: 8px;
+      position: relative;
+      box-shadow: 3px 3px 0px var(--snoopy-black);
+    }
+
+    .local-pick-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #555;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Cuenta Regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .time-box {
+      background: var(--woodstock-yellow);
+      border: 3px solid var(--snoopy-black);
+      border-radius: 14px;
+      padding: 10px 5px;
+      box-shadow: 3px 3px 0px var(--snoopy-black);
+    }
+
+    .time-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Detalles del evento */
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 1.15rem;
+    }
+
+    .detail-icon {
+      font-size: 1.5rem;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-input, .rsvp-select {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 8px 0;
+      border: 3px solid var(--snoopy-black);
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      background: white;
+    }
+
+    /* Confeti flotante */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+
+    /* Huellas decorativas */
+    .paw-divider {
+      font-size: 1.4rem;
+      letter-spacing: 12px;
+      margin: 15px 0;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PANTALLA INICIAL (SOBRE DE INVITACIÓN) -->
+  <div id="envelope-screen">
+    <div class="envelope-card">
+      <div style="font-size: 3.5rem; margin-bottom: 10px;">🐾💌</div>
+      <p class="subtitle">¡Tienes un correo especial de Snoopy!</p>
+      <h2 style="font-size: 1.8rem; margin: 10px 0;">Invitación de Cumpleaños</h2>
+      <p style="color: #555; font-size: 0.95rem;">Toca el botón para abrir tu tarjeta</p>
+      <button type="button" id="open-invitation-btn" class="btn-comic btn-red">¡Abrir Invitación!</button>
+    </div>
+  </div>
+
+  <!-- 2. CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
+  <div class="container">
+    
+    <!-- ENCABEZADO -->
+    <div class="comic-panel">
+      <div class="badge-11">✨ ¡CELEBRAMOS MIS 11 AÑOS! ✨</div>
+      
+      <!-- EDITA EL NOMBRE DE LA CUMPLEAÑERA AQUÍ -->
+      <h1 id="birthday-girl-name">Ambar Jazmín</h1>
+      <p class="subtitle">¡Ven a celebrar conmigo una tarde súper divertida!</p>
+
+      <!-- IMAGEN DE SNOOPY CON GLOBOS INTERACTIVA -->
+      <div class="snoopy-hero-box" id="snoopy-hero" title="¡Toca para celebrar!">
+        <div class="speech-bubble" id="snoopy-quote">
+          "¡Feliz cumpleaños! ¡Toca aquí para lanzar confeti!" 🎉🐶
+        </div>
+
+        <!-- Coloca snoopy.jpg en la misma carpeta que invitacion.html -->
+        <img
+          src="snoopy.jpg"
+          alt="Snoopy con gorro de cumpleaños y Woodstock con globos"
+          class="snoopy-party-img"
+          id="snoopy-img"
+        >
+
+        <p style="font-size: 0.85rem; color: #666;">👆 Toca la imagen para lanzar confeti</p>
+        <label for="local-img-picker" class="local-pick-link" onclick="event.stopPropagation();">
+          Seleccionar imagen desde mi dispositivo
+        </label>
+        <input type="file" id="local-img-picker" accept="image/*" style="display: none;">
+      </div>
+    </div>
+
+    <!-- CUENTA REGRESIVA -->
+    <div class="comic-panel" style="background-color: #fff9e6;">
+      <h2>⏳ Faltan solo...</h2>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUÁNDO Y DÓNDE -->
+    <div class="comic-panel">
+      <h2>📅 Aparta este día?</h2>
+      <div class="paw-divider">🐾🐾🐾</div>
+      
+      <!-- EDITA LA FECHA, HORA Y LUGAR AQUÍ -->
+      <div class="detail-row">
+        <span class="detail-icon">🗓️</span>
+        <span><strong>Fecha:</strong> Lunes, 28 de Diciembre</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">⏰</span>
+        <span><strong>Hora:</strong> 5:00 PM a 7:00 PM</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">📍</span>
+        <span><strong>Lugar:</strong> Mc´Donalds de Mall Las Cascadas.</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">🎈</span>
+        <span><strong>Dress Code:</strong> Ropa cómoda (¡Colores alegres!)</span>
+      </div>
+
+      <!-- EDITA EL ENLACE DE GOOGLE MAPS AQUÍ -->
+      <a href="https://maps.app.goo.gl/A5LJL8pZsq4xnwXn6" target="_blank" rel="noopener noreferrer" class="btn-comic">
+        🗺️ Ver Ubicación en Mapa
+      </a>
+    </div>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA (WHATSAPP) -->
+    <div class="comic-panel" style="background-color: #f0fdf4;">
+      <h2>💌 Confirma tu Asistencia</h2>
+      <p style="margin: 8px 0 15px; font-size: 0.95rem;">
+        ¡Por favor confirma antes del <strong>25 de diciembre</strong> para preparar tu sorpresa!
+      </p>
+
+      <input type="text" id="guest-name" class="rsvp-input" placeholder="Tu nombre (o familia)..." required>
+      
+      <select id="guest-attendance" class="rsvp-select">
+        <option value="¡Sí, ahí estaré sin falta! 🎉">¡Sí, ahí estaré sin falta! 🎉</option>
+        <option value="¡Vamos 2 personas! 🥳">¡Vamos 2 personas! 🥳</option>
+        <option value="¡Vamos 3 o más personas! 👨‍👩‍👧">¡Vamos 3 o más personas! 👨‍👩‍👧</option>
+        <option value="Lo siento, no podré asistir 😢">Lo siento, no podré asistir 😢</option>
+      </select>
+
+      <button type="button" id="whatsapp-rsvp-btn" class="btn-comic btn-green">
+        📲 Confirmar por WhatsApp
+      </button>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <div style="text-align: center; font-family: 'Patrick Hand', cursive; font-size: 1.3rem;">
+      <p>¡Te espero para pasar un día genial! 🐾💛</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // ⚙️ CONFIGURACIÓN RÁPIDA (EDITA ESTOS DATOS)
+    // ==========================================
+    const CONFIG = {
+      eventDate: "2026-12-28T17:00:00",
+      whatsappNumber: "50497837160",
+      girlName: "Ambar"
+    };
+
+    const snoopyPhrases = [
+      "¡Feliz cumpleaños #11! 🎂🐾",
+      "¡Woodstock y yo trajimos globos de colores! 🎈",
+      "¡No olvides traer ganas de bailar y jugar! 🎶",
+      "¡Guau, guau! ¡Será la mejor fiesta del año! 🥳",
+      "¡Snoopy aprueba esta fiesta! 😎🐶"
+    ];
+    let phraseIndex = 0;
+
+    function openInvitation() {
+      const envelope = document.getElementById('envelope-screen');
+      if (envelope) {
+        envelope.classList.add('hidden');
+        setTimeout(() => {
+          envelope.style.display = 'none';
+        }, 460);
+      }
+      launchConfetti();
+    }
+
+    function petSnoopy() {
+      const bubble = document.getElementById('snoopy-quote');
+      const img = document.getElementById('snoopy-img');
+
+      if (bubble) {
+        bubble.textContent = snoopyPhrases[phraseIndex];
+        phraseIndex = (phraseIndex + 1) % snoopyPhrases.length;
+      }
+
+      if (img) {
+        img.classList.add('bounce');
+        setTimeout(() => img.classList.remove('bounce'), 220);
+      }
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ['#e63946', '#ffd166', '#52b788', '#1e1e1e', '#4cc9f0', '#f4a261'];
+      for (let i = 0; i < 35; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    function updateCountdown() {
+      const target = new Date(CONFIG.eventDate).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (Number.isNaN(target) || diff <= 0) {
+        document.getElementById('days').textContent = "00";
+        document.getElementById('hours').textContent = "00";
+        document.getElementById('minutes').textContent = "00";
+        document.getElementById('seconds').textContent = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    function sendWhatsAppRSVP() {
+      const guestName = document.getElementById('guest-name').value.trim();
+      const attendance = document.getElementById('guest-attendance').value;
+
+      if (!guestName) {
+        alert("Por favor escribe tu nombre antes de confirmar 😊");
+        return;
+      }
+
+      const message = `¡Hola! Soy *${guestName}* 🐾. Confirmo mi respuesta para el cumpleaños #11 de *${CONFIG.girlName}*: ${attendance}`;
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const openBtn = document.getElementById('open-invitation-btn');
+      const heroBox = document.getElementById('snoopy-hero');
+      const rsvpBtn = document.getElementById('whatsapp-rsvp-btn');
+      const picker = document.getElementById('local-img-picker');
+      const snoopyImg = document.getElementById('snoopy-img');
+
+      if (openBtn) {
+        openBtn.addEventListener('click', openInvitation);
+      }
+      if (heroBox) {
+        heroBox.addEventListener('click', petSnoopy);
+      }
+      if (rsvpBtn) {
+        rsvpBtn.addEventListener('click', sendWhatsAppRSVP);
+      }
+      if (picker && snoopyImg) {
+        picker.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            snoopyImg.src = URL.createObjectURL(file);
+          }
+        });
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
